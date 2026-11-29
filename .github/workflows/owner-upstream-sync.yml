@@ -4,7 +4,7 @@ on:
     - cron: '37 6 * * *'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: owner-upstream-sync
   cancel-in-progress: false
@@ -13,9 +13,18 @@ jobs:
     if: github.repository == 'domenicomassafra/desktop-commander'
     runs-on: ubuntu-latest
     steps:
+      - name: Require owner sync token
+        env:
+          UPSTREAM_SYNC_TOKEN: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
+        run: |
+          if [ -z "$UPSTREAM_SYNC_TOKEN" ]; then
+            echo "::error::Configure repository secret UPSTREAM_SYNC_TOKEN with Contents: write and Workflows: write."
+            exit 1
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
+          token: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
       - name: Merge upstream without force or conflict masking
         run: |
           git config user.name 'github-actions[bot]'
