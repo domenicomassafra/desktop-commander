@@ -68,6 +68,13 @@ NODE_DEBUG=net è diagnostica connessioni senza payload HTTP; disattivarla
 fuori dalla finestra di accettazione. Non è un firewall per bloccare comandi
 espliciti dell'owner.
 
+Su Studio il LaunchAgent non registra stdout/stderr su file. Il logger nativo
+scrive gli argomenti grezzi delle chiamate in
+`~/.claude-server-commander/claude_tool_call.log` e ruota il file attivo a 10 MB;
+gli archivi con timestamp non vengono eliminati automaticamente. Il log non
+contiene gli output degli strumenti. Non installare un job giornaliero di
+rotazione e non riavviare il servizio per ruotare i log.
+
 ## Installazione ufficiale e proiezione
 
 Usare il pacchetto npm ufficiale `@wonderwhy-er/desktop-commander@0.3.1`
