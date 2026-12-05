@@ -76,6 +76,8 @@ class ProjectionTest(unittest.TestCase):
         self.assertIn('supergateway-4.2.1', plist['ProgramArguments'][3])
         self.assertIn('--apiKeyFile', plist['ProgramArguments'])
         self.assertNotIn('test-only-token', str(plist))
+        self.assertNotIn('StandardOutPath', plist)
+        self.assertNotIn('StandardErrorPath', plist)
         self.assertEqual((installer.CONFIG / 'studio-api-key').stat().st_mode & 0o777, 0o600)
         self.assertEqual(path.stat().st_mode & 0o777, 0o644)
 

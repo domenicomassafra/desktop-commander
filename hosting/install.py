@@ -61,8 +61,6 @@ def configure(host, release, network_trace=False):
             'ProgramArguments': ['/usr/bin/sandbox-exec', '-f', str(CONFIG / 'no-elevation.sb'), *command],
             'EnvironmentVariables': common,
             'RunAtLoad': True, 'KeepAlive': True, 'ThrottleInterval': 10,
-            'StandardOutPath': str(STATE / 'studio.stdout.log'),
-            'StandardErrorPath': str(STATE / 'studio.stderr.log'),
         }
         path = HOME / 'Library/LaunchAgents' / (label + '.plist')
         put(path, plistlib.dumps(plist), 0o644)
